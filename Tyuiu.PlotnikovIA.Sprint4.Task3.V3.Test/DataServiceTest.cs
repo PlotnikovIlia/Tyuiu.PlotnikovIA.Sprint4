@@ -1,7 +1,6 @@
-﻿
-using Tyuiu.PlotnikovIA.Sprint4.Task3.V23.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint4.Task3.V3.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint4.Task3.V23.Test
+namespace Tyuiu.PlotnikovIA.Sprint4.Task3.V3.Test
 {
     [TestClass]
     public class DataServiceTest
@@ -13,15 +12,17 @@ namespace Tyuiu.PlotnikovIA.Sprint4.Task3.V23.Test
 
             int[,] array = new int[,]
             {
-            { 7, 5, 5, 6, 7 },
-            { 8, 7, 8, 4, 3 },
-            { 5, 6, 7, 8, 3 },
-            { 4, 2, 3, 6, 4 },
-            { 5, 2, 4, 2, 3 }
+                { 9, 4, 5, 4, 8 },
+                { 7, 6, 7, 7, 4 },
+                { 4, 4, 3, 5, 6 },
+                { 6, 5, 9, 4, 9 },
+                { 9, 7, 8, 7, 7 }
             };
-            int res = ds.Calculate(array);
 
-            Assert.AreEqual(13, res);
+            var res = ds.Calculate(array);
+
+            // Ожидаемое значение: 14
+            Assert.AreEqual(14, res);
         }
     }
 }

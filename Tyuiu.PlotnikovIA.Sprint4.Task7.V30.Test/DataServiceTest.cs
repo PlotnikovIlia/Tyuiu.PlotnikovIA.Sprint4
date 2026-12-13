@@ -1,7 +1,6 @@
-﻿
-using Tyuiu.PlotnikovIA.Sprint4.Task7.V17.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint4.Task7.V30.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint4.Task7.V17.Test
+namespace Tyuiu.PlotnikovIA.Sprint4.Task7.V30.Test
 {
     [TestClass]
     public class DataServiceTest
@@ -10,11 +9,13 @@ namespace Tyuiu.PlotnikovIA.Sprint4.Task7.V17.Test
         public void ValidExpression()
         {
             DataService ds = new DataService();
-            string str = "753159864";
-            int res = ds.Calculate(3,3, str);
-            
 
-            Assert.AreEqual(3, res);
+            string str = "684259137159648";
+
+            var res = ds.Calculate(str);
+
+            // Ожидаемое значение: 73728
+            Assert.AreEqual(73728, res);
         }
     }
 }

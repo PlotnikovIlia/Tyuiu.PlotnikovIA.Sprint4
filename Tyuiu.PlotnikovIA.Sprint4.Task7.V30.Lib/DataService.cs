@@ -1,25 +1,42 @@
 ﻿using tyuiu.cources.programming.interfaces.Sprint4;
 
-namespace Tyuiu.PlotnikovIA.Sprint4.Task7.V17.Lib
+namespace Tyuiu.PlotnikovIA.Sprint4.Task7.V30.Lib
 {
-    public class DataService : ISprint4Task7V17
+    public class DataService : ISprint4Task7V30
     {
-        public int Calculate(int n, int m, string value)
+        public int Calculate(string str)
         {
-            int[,] mtrx = new int[n, m];
-            int count = 0;
-            for (int i = 0; i < n; i++)
-                for (int j = 0; j < m; j++)
-                { 
-                    mtrx[i, j] = int.Parse(value[i * 3 + j].ToString());
-                    if (mtrx[i, j] % 2 == 0)
-                        count++;
+            // Создаем матрицу 5 на 3
+            int[,] matrix = new int[5, 3];
+            int index = 0;
+
+            // Преобразуем строку в матрицу
+            for (int i = 0; i < 5; i++)
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    // Преобразуем символ в число (char - '0' дает числовое значение цифры)
+                    matrix[i, j] = str[index] - '0';
+                    index++;
                 }
+            }
 
-            return count;
-                
-            
+            // Инициализируем произведение единицей (нейтральный элемент умножения)
+            int product = 1;
+
+            // Считаем произведение четных чисел
+            for (int i = 0; i < 5; i++)
+            {
+                for (int j = 0; j < 3; j++)
+                {
+                    if (matrix[i, j] % 2 == 0)
+                    {
+                        product *= matrix[i, j];
+                    }
+                }
+            }
+
+            return product;
         }
-
     }
 }

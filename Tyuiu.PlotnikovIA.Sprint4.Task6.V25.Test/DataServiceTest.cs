@@ -1,7 +1,6 @@
-﻿
-using Tyuiu.PlotnikovIA.Sprint4.Task6.V16.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint4.Task6.V25.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint4.Task6.V16.Test
+namespace Tyuiu.PlotnikovIA.Sprint4.Task6.V25.Test
 {
     [TestClass]
     public class DataServiceTest
@@ -10,10 +9,13 @@ namespace Tyuiu.PlotnikovIA.Sprint4.Task6.V16.Test
         public void ValidExpression()
         {
             DataService ds = new DataService();
-            string[] data = { "Автомобиль", "Велосипед", "Самолет", "Поезд", "Трамвай", "Троллейбус", "Метро" };
-            string[] res = ds.Calculate(data);
 
-            CollectionAssert.AreEqual(new[] { "Самолет", "Трамвай" }, res);
+            string[] array = { "Теннис", "Футбол", "Крикет", "Баскетбол", "Бейсбол", "Регби", "Хоккей" };
+
+            var res = ds.Calculate(array);
+
+            // Ожидаемое значение: 2 ("Баскетбол" и "Бейсбол")
+            Assert.AreEqual(2, res);
         }
     }
 }

@@ -1,7 +1,6 @@
-﻿
-using Tyuiu.PlotnikovIA.Sprint4.Task2.V17.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint4.Task2.V12.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint4.Task2.V17.Test
+namespace Tyuiu.PlotnikovIA.Sprint4.Task2.V12.Test
 {
     [TestClass]
     public class DataServiceTest
@@ -10,11 +9,15 @@ namespace Tyuiu.PlotnikovIA.Sprint4.Task2.V17.Test
         public void ValidExpression()
         {
             DataService ds = new DataService();
-            int[] ans = { 6, 8, 3, 4, 6, 4, 7, 7, 3 };
-            int res = ds.Calculate(ans);
-            
 
-            Assert.AreEqual(441, res);
+            // Фиксированный массив для проверки логики
+            // Нечетные элементы: 5, 7, 9, 5, 7, 9, 5. Их сумма: 47
+            int[] array = { 4, 5, 6, 7, 8, 9, 4, 5, 6, 7, 8, 9, 4, 5 };
+
+            var res = ds.Calculate(array);
+
+            // Ожидаемое значение: 47
+            Assert.AreEqual(47, res);
         }
     }
 }

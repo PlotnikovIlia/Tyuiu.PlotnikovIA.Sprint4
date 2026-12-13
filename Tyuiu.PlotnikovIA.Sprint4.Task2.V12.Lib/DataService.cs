@@ -1,18 +1,23 @@
 ﻿using tyuiu.cources.programming.interfaces.Sprint4;
 
-namespace Tyuiu.PlotnikovIA.Sprint4.Task2.V17.Lib
+namespace Tyuiu.PlotnikovIA.Sprint4.Task2.V12.Lib
 {
-    public class DataService : ISprint4Task2V17
+    public class DataService : ISprint4Task2V12
     {
         public int Calculate(int[] array)
         {
-            var prod = 1;
+            int sum = 0;
+
             for (int i = 0; i < array.Length; i++)
+            {
+                // Проверка на нечетность
                 if (array[i] % 2 != 0)
-                    prod *= array[i];
+                {
+                    sum += array[i];
+                }
+            }
 
-            return prod;
+            return sum;
         }
-
     }
 }

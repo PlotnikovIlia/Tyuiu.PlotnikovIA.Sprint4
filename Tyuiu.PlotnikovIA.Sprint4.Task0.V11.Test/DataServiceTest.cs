@@ -1,7 +1,6 @@
-﻿
-using Tyuiu.PlotnikovIA.Sprint4.Task0.V30.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint4.Task0.V11.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint4.Task0.V30.Test
+namespace Tyuiu.PlotnikovIA.Sprint4.Task0.V11.Test
 {
     [TestClass]
     public class DataServiceTest
@@ -10,11 +9,13 @@ namespace Tyuiu.PlotnikovIA.Sprint4.Task0.V30.Test
         public void ValidExpression()
         {
             DataService ds = new DataService();
-            int[] data = { 9, 8, 4, 6, 9, 4, 3, 6, 1, 2 };
-            int res = ds.GetSumEvenArrEl(data);
 
+            int[] array = { 8, 9, 5, 4, 3, 2, 1, 0, 5, 7 };
 
-            Assert.AreEqual(30, res);
+            var res = ds.GetMultOddArrEl(array);
+
+            // Ожидаемое значение: 4725
+            Assert.AreEqual(4725, res);
         }
     }
 }

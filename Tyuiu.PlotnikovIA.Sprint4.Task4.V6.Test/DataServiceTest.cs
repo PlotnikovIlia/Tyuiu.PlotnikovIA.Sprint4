@@ -1,7 +1,6 @@
-﻿
-using Tyuiu.PlotnikovIA.Sprint4.Task4.V19.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint4.Task4.V6.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint4.Task4.V19.Test
+namespace Tyuiu.PlotnikovIA.Sprint4.Task4.V6.Test
 {
     [TestClass]
     public class DataServiceTest
@@ -11,17 +10,34 @@ namespace Tyuiu.PlotnikovIA.Sprint4.Task4.V19.Test
         {
             DataService ds = new DataService();
 
-            int[,] array = new int[,]
+            int[,] inputArray = new int[,]
             {
-            { 6, 7, 3, 5, 1 },
-            { 6, 5, 2, 2, 7 },
-            { 2, 6, 4, 6, 6 },
-            { 7, 5, 5, 2, 6 },
-            { 3, 1, 5, 7, 7 }
+                { 7, 6, 6, 6, 9 },
+                { 4, 4, 4, 9, 4 },
+                { 5, 5, 5, 6, 5 },
+                { 4, 9, 5, 9, 7 },
+                { 6, 9, 5, 6, 7 }
             };
-            int res = ds.Calculate(array);
 
-            Assert.AreEqual(68, res);
+            int[,] expectedArray = new int[,]
+            {
+                { 0, 6, 6, 6, 0 },
+                { 4, 4, 4, 0, 4 },
+                { 0, 0, 0, 6, 0 },
+                { 4, 0, 0, 0, 0 },
+                { 6, 0, 0, 6, 0 }
+            };
+
+            var actual = ds.Calculate(inputArray);
+
+            // Проверяем каждый элемент массива
+            for (int i = 0; i < 5; i++)
+            {
+                for (int j = 0; j < 5; j++)
+                {
+                    Assert.AreEqual(expectedArray[i, j], actual[i, j], $"Несовпадение в ячейке [{i},{j}]");
+                }
+            }
         }
     }
 }

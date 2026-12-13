@@ -1,7 +1,6 @@
-﻿
-using Tyuiu.PlotnikovIA.Sprint4.Task5.V21.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint4.Task5.V3.Lib;
 
-namespace Tyuiu.PlotnikovIA.Sprint4.Task5.V21.Test
+namespace Tyuiu.PlotnikovIA.Sprint4.Task5.V3.Test
 {
     [TestClass]
     public class DataServiceTest
@@ -10,20 +9,37 @@ namespace Tyuiu.PlotnikovIA.Sprint4.Task5.V21.Test
         public void ValidExpression()
         {
             DataService ds = new DataService();
-            int[,] mtrx = new int[,] { {-1, -7, -1, -5, -6 },
-{-1, -8, 1, -3, -4 },
-{-3, -6, -7, -4, -5 },
-{-4, -4, -6, 1, 1 },
-{-4, 0, 1, 1, -4 }};
 
-            int[,] res = ds.Calculate(mtrx);
-            int[,] mtrx2 = new int[,] { {-1, -7, -1, -5, -6 },
-{-1, -8, 1, -3, -4 },
-{-3, -6, -7, -4, -5 },
-{-4, -4, -6, 1, 1 },
-{-4, 0, 1, 1, -4 }};
+            // Массив с отрицательными значениями для теста
+            int[,] inputArray = new int[,]
+            {
+                { -5,  4, -3,  2, -1 },
+                {  0, -2,  3,  1, -4 },
+                {  4,  4, -5,  0,  2 },
+                { -1, -1,  2,  3, -3 },
+                {  1,  2,  3,  4, -5 }
+            };
 
-            CollectionAssert.AreEqual(mtrx2, res);
+            // Ожидаемый массив (отрицательные заменены на 0)
+            int[,] expectedArray = new int[,]
+            {
+                { 0, 4, 0, 2, 0 },
+                { 0, 0, 3, 1, 0 },
+                { 4, 4, 0, 0, 2 },
+                { 0, 0, 2, 3, 0 },
+                { 1, 2, 3, 4, 0 }
+            };
+
+            var actual = ds.Calculate(inputArray);
+
+            // Проверяем каждый элемент массива
+            for (int i = 0; i < 5; i++)
+            {
+                for (int j = 0; j < 5; j++)
+                {
+                    Assert.AreEqual(expectedArray[i, j], actual[i, j], $"Несовпадение в ячейке [{i},{j}]");
+                }
+            }
         }
     }
 }

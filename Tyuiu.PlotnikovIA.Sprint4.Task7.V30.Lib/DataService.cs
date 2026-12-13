@@ -4,24 +4,31 @@ namespace Tyuiu.PlotnikovIA.Sprint4.Task7.V30.Lib
 {
     public class DataService : ISprint4Task7V30
     {
-        public int Calculate(string str)
+        // Сигнатура под интерфейс: (int rows, int cols, string str)
+        public int Calculate(int rows, int cols, string str)
         {
-            int[,] matrix = new int[5, 3];
+            // Создаем матрицу rows на cols
+            int[,] matrix = new int[rows, cols];
             int index = 0;
-            int product = 1;
 
-            for (int i = 0; i < 5; i++)
+            // Преобразуем строку в матрицу
+            for (int i = 0; i < rows; i++)
             {
-                for (int j = 0; j < 3; j++)
+                for (int j = 0; j < cols; j++)
                 {
+                    // Преобразуем символ в число
                     matrix[i, j] = str[index] - '0';
                     index++;
                 }
             }
 
-            for (int i = 0; i < 5; i++)
+            // Инициализируем произведение единицей
+            int product = 1;
+
+            // Считаем произведение четных чисел
+            for (int i = 0; i < rows; i++)
             {
-                for (int j = 0; j < 3; j++)
+                for (int j = 0; j < cols; j++)
                 {
                     if (matrix[i, j] % 2 == 0)
                     {
@@ -29,6 +36,7 @@ namespace Tyuiu.PlotnikovIA.Sprint4.Task7.V30.Lib
                     }
                 }
             }
+
             return product;
         }
     }

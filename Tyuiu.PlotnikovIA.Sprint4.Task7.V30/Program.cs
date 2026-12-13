@@ -25,14 +25,18 @@ namespace Tyuiu.PlotnikovIA.Sprint4.Task7.V30
             Console.WriteLine("***************************************************************************");
 
             string str = "684259137159648";
+            int rows = 5;
+            int cols = 3;
+
             Console.WriteLine("Исходная строка: " + str);
+            Console.WriteLine($"Размер матрицы: {rows} x {cols}");
 
             // Для наглядности выведем полученную матрицу на экран
-            Console.WriteLine("Полученная матрица 5x3:");
+            Console.WriteLine("Полученная матрица:");
             int index = 0;
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < rows; i++)
             {
-                for (int j = 0; j < 3; j++)
+                for (int j = 0; j < cols; j++)
                 {
                     Console.Write(str[index] + " ");
                     index++;
@@ -44,8 +48,8 @@ namespace Tyuiu.PlotnikovIA.Sprint4.Task7.V30
             Console.WriteLine("* РЕЗУЛЬТАТ:                                                              *");
             Console.WriteLine("***************************************************************************");
 
-            // Вызываем метод. Если он называется иначе, замените Calculate на нужное имя
-            Console.WriteLine("Произведение четных чисел: " + ds.Calculate(str));
+            // Передаем три аргумента
+            Console.WriteLine("Произведение четных чисел: " + ds.Calculate(rows, cols, str));
 
             Console.Read();
         }
